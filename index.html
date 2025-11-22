@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Galaxy Contact List</title>
+<style>
+  /* IMPORT FONT */
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  body {
+    background: linear-gradient(to bottom, #87CEEB, #ffffff);
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 40px;
+  }
+
+  h1 {
+    font-size: 3rem;
+    text-shadow: 0 0 5px rgba(255,255,255,0.6);
+    margin-bottom: 20px;
+  }
+
+  p {
+    font-size: 1.2rem;
+    text-shadow: 0 0 5px rgba(255,255,255,0.6);
+    opacity: 0.9;
+  }
+
+  .container {
+    margin-top: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px 40px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #7a00ff;
+    backdrop-filter: blur(5px);
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+  }
+</style>
+<script>
+  let name1 = "Deborah Española";
+  let section = "BSIT 25";
+
+  let contacts = [
+      {
+          name: "Astra Veloria",
+          phone: "0912 345 6789",
+          email: "astra.veloria@starlight.com"
+      },
+      {
+          name: "Orion Vega",
+          phone: "0998 223 1144",
+          email: "orion.vega@galaxyhub.net"
+      },
+      {
+          name: "Celeste Navarro",
+          phone: "0927 550 8811",
+          email: "celeste.nv@cosmosmail.org"
+      }
+  ];
+
+  let addNew = confirm("Would you like to add a new contact?");
+
+  if (addNew) {
+      let newName = prompt("Enter the contact's name:");
+      let newPhone = prompt("Enter the contact's phone number:");
+      let newEmail = prompt("Enter the contact's email address:");
+
+      contacts.push({
+          name: newName,
+          phone: newPhone,
+          email: newEmail
+      });
+
+      alert("Deborah Española BSIT25");
+      console.log("New contact added successfully!");
+      console.log("Deborah Española BSIT25");
+  } else {
+      alert("No new contact added.");
+      console.log("No new contact added.");
+      console.log("Deborah Española BSIT25");
+  }
+
+  let last = contacts.length - 1;
+
+  alert(`First contact:\n${contacts[0].name} / ${contacts[0].phone} / ${contacts[0].email}`);
+  alert(`Last contact:\n${contacts[last].name} / ${contacts[last].phone} / ${contacts[last].email}`);
+
+  contacts.forEach((contact, index) => {
+      console.log(`${index + 1}. ${contact.name} / ${contact.phone} / ${contact.email}`);
+  });
+
+  function function createStars() { /* Disabled stars for sky theme */ }
+  }
+
+  window.onload = createStars;
+</script>
+</head>
+<body>
+  <h1>Galaxy Contact List</h1>
+  <p>Open your alerts and the console to view contact details.</p>
+
+  <div class="container">
+    <p>Contact operations are running...</p>
+  </div>
+  <div id="consoleBox" style="position:fixed; bottom:20px; right:20px; width:320px; height:180px; background:rgba(0,0,0,0.6); color:#0ff; font-family:monospace; font-size:12px; padding:10px; border:1px solid #0ff; border-radius:10px; overflow-y:auto; box-shadow:0 0 10px #0ff;">
+    <strong>Console Output:</strong><br>
+  </div>
+
+<script>
+  const consoleBox = document.getElementById("consoleBox");
+  const originalLog = console.log;
+  console.log = function(msg) {
+    originalLog(msg);
+    const p = document.createElement("div");
+    p.textContent = msg;
+    consoleBox.appendChild(p);
+    consoleBox.scrollTop = consoleBox.scrollHeight;
+  };
+</script>
+
+</body>
+</html>
